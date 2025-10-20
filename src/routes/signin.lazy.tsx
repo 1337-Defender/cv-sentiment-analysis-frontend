@@ -25,10 +25,8 @@ function Index() {
     if (user !== null) navigate({ to: "/" });
   }, [navigate, user]);
   return (
-    <div>
-      <div className="p-4 mx-auto min-w-96 w-96 justify-center items-center">
-        <SigninAccount />
-      </div>
+    <div className="flex min-h-screen p-4 justify-center items-center">
+      <SigninAccount />
     </div>
   );
 }

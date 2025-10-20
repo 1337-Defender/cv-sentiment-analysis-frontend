@@ -1,4 +1,3 @@
-import { Icons } from "@/components/icons";
 import { Button } from "./ui/button";
 import {
   Card,
@@ -11,8 +10,8 @@ import {
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
-import { signIn, signInWithGithub, signInWithGoogle } from "@/helpers/auth";
+import { useNavigate } from "@tanstack/react-router";
+import { signIn } from "@/helpers/auth";
 import { toast } from "sonner";
 
 export function SigninAccount() {
@@ -37,34 +36,14 @@ export function SigninAccount() {
     }
   };
   return (
-    <Card>
+    <Card className="w-full h-full max-w-sm mx-auto">
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl">Sign in</CardTitle>
         <CardDescription>
-          Enter your email below to sign in to your account
+          Enter kiosk credentials to login
         </CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4">
-        <div className="grid grid-cols-2 gap-6">
-          <Button onClick={signInWithGithub} variant="outline">
-            <Icons.gitHub className="mr-2 h-4 w-4" />
-            Github
-          </Button>
-          <Button onClick={signInWithGoogle} variant="outline">
-            <Icons.google className="mr-2 h-4 w-4" />
-            Google
-          </Button>
-        </div>
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-background px-2 text-muted-foreground">
-              Or continue with
-            </span>
-          </div>
-        </div>
+      <CardContent className="grid gap-4 bg-">
         <div className="grid gap-2">
           <Label htmlFor="email">Email</Label>
           <Input
@@ -88,17 +67,9 @@ export function SigninAccount() {
         </div>
       </CardContent>
       <CardFooter>
-        <Button onClick={handleSignin} className="w-full ">
+        <Button onClick={handleSignin} className="w-full bg-[#FF7119] hover:bg-[#ff811b] text-white">
           Sign in
         </Button>
-      </CardFooter>
-      <CardFooter>
-        <p>
-          Don't have an account?{" "}
-          <Link className="text-blue-500" to="/signup">
-            Sign up here
-          </Link>
-        </p>
       </CardFooter>
     </Card>
   );
