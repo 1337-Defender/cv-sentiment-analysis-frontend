@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {Button} from "@/components/ui/button.tsx";
 import ZoneSelector from "@/components/zone-selector.tsx";
+import FeedbackForm from "@/components/feedback-form.tsx";
 
 export type FeedbackStep = 'cta' | 'zone-select' | 'feedback';
 
@@ -46,9 +47,10 @@ const FeedbackRoot = () => {
           />
         ) ||
         feedbackStep === 'feedback' && (
-          <div className="flex flex-col gap-8 h-full items-center justify-center bg-none">
-            safdikjuglbaslkdugbh {selectedZone}
-          </div>
+          <FeedbackForm selectedZone={selectedZone || ''} onBack={() => {
+            setFeedbackStep('zone-select');
+            setSelectedZone(null);
+          }}/>
         )
       }
 
