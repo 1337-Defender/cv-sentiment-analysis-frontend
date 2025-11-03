@@ -34,7 +34,7 @@
     "@tailwindcss/postcss": "^4.1.14",
     "@tanstack/react-router-devtools": "^1.130.13",
     "@tanstack/router-plugin": "^1.116.1",
-    "@tanstack/router-vite-plugin": "^1.116.1",
+    "@tanstack/router-vite-plugin": "^1.133.32",
     "@types/node": "^20.11.26",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
