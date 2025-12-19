@@ -16,6 +16,7 @@ import {toast} from "sonner";
 
 interface Props {
   onBack: () => void;
+  onSubmit: () => void;
   selectedZone: string;
 }
 
@@ -44,7 +45,31 @@ const FeedbackForm = (props: Props) => {
       onSubmit: formSchema
     },
     onSubmit: async ({value}) => {
-      toast.success("Form submitted successfully")
+      console.log(value);
+      try {
+        const response = await fetch('http://localhost:8001/analyze', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            text: value.textReview,
+            metadata: {}
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to submit form');
+        }
+        const data = await response.json();
+        console.log('Form submitted successfully:', data);
+
+        toast.success('Form submitted successfully');
+        props.onSubmit();
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        toast.error('Failed to submit form. Please try again.');
+      }
     },
   })
 
@@ -145,13 +170,15 @@ const FeedbackForm = (props: Props) => {
                           border-white/10 bg-gradient-to-br from-[#79758333] to-[#67463533]">
                   </Textarea>
                   {isInvalid && (
-                      <FieldError errors={field.state.meta.errors} />
-                    )}
+                    <FieldError errors={field.state.meta.errors}/>
+                  )}
                 </Field>
               );
             }}
           />
           <Button
+            type="submit"
+            disabled={form.state.isSubmitting}
             onClick={() => console.log('Submitting feedback...')}
             className="border-2 border-[#FF7119] text-2xl font-medium text-white mt-8
           bg-gradient-to-br from-[#EC813E] to-[#C26830]
