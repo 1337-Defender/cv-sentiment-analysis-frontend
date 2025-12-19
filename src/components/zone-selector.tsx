@@ -38,7 +38,7 @@ const ZoneSelector = (props: Props) => {
             onClick={() => props.onZoneSelect(zone.name)}>
               <div className="w-full h-full flex-1 flex flex-col gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533] px-8 py-20">
                 <img src={zone.src} alt="zone" width={290} height={290} className="h-[299px] w-[299px]"/>
-                <h2 className="font-medium text-3xl">{zone.name}</h2>
+                <h2 className="font-medium text-2xl">{zone.name}</h2>
               </div>
             </div>
           ))
