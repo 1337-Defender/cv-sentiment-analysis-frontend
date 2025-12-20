@@ -13,6 +13,8 @@ import {Textarea} from "@/components/ui/textarea.tsx";
 import * as z from "zod"
 import {useForm} from "@tanstack/react-form";
 import {toast} from "sonner";
+import {db} from "@/helpers/firebaseConfig.ts";
+import {collection, addDoc, serverTimestamp} from "firebase/firestore";
 
 interface Props {
   onBack: () => void;
@@ -45,30 +47,43 @@ const FeedbackForm = (props: Props) => {
       onSubmit: formSchema
     },
     onSubmit: async ({value}) => {
-      console.log(value);
+      // console.log(value);
+      // try {
+      //   const response = await fetch('http://localhost:8001/analyze', {
+      //     method: 'POST',
+      //     headers: {
+      //       'Content-Type': 'application/json'
+      //     },
+      //     body: JSON.stringify({
+      //       text: value.textReview,
+      //       metadata: {}
+      //     })
+      //   });
+      //
+      //   if (!response.ok) {
+      //     throw new Error('Failed to submit form');
+      //   }
+      //   const data = await response.json();
+      //   console.log('Form submitted successfully:', data);
+      //
+      //   toast.success('Form submitted successfully');
+      //   props.onSubmit();
+      // } catch (error) {
+      //   console.error('Error submitting form:', error);
+      //   toast.error('Failed to submit form. Please try again.');
+      // }
       try {
-        const response = await fetch('http://localhost:8001/analyze', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            text: value.textReview,
-            metadata: {}
-          })
+        await addDoc(collection(db, "reviews"), {
+          text: value.textReview,
+          rating: value.rating,
+          analysis_status: "pending",
+          timestamp: serverTimestamp(),
         });
-
-        if (!response.ok) {
-          throw new Error('Failed to submit form');
-        }
-        const data = await response.json();
-        console.log('Form submitted successfully:', data);
-
-        toast.success('Form submitted successfully');
+        toast.success("Form submitted successfully");
         props.onSubmit();
-      } catch (error) {
-        console.error('Error submitting form:', error);
-        toast.error('Failed to submit form. Please try again.');
+      } catch (e) {
+        console.error("Error adding document: ", e);
+        toast.error("Failed to submit form. Please try again.");
       }
     },
   })
