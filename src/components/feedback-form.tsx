@@ -1,4 +1,5 @@
 import {Button} from "@/components/ui/button.tsx";
+import {motion} from "motion/react";
 import {ArrowLeft} from "lucide-react";
 import {
   Field,
@@ -15,6 +16,9 @@ import {useForm} from "@tanstack/react-form";
 import {toast} from "sonner";
 import {db} from "@/helpers/firebaseConfig.ts";
 import {collection, addDoc, serverTimestamp} from "firebase/firestore";
+
+const MotionButton = motion(Button);
+const MotionFieldLabel = motion(FieldLabel);
 
 interface Props {
   onBack: () => void;
@@ -91,17 +95,19 @@ const FeedbackForm = (props: Props) => {
   return (
     <div className="flex flex-1 flex-col h-full w-full p-20 gap-20">
       <div className="flex flex-row gap-8 items-center">
-        <Button
+        <MotionButton
           className="size-12 bg-[#3632304C] rounded-full p-0 border-2 border-white/5
           focus:outline-none focus:ring-0 hover:backdrop-brightness-150 hover:bg-[#3632304C]"
           asChild
           onClick={props.onBack}
+          whileTap={{scale: 0.75}}
+          transition={{type: "spring", stiffness: 700, damping: 50}}
         >
           <div
             className="rounded-full flex items-center justify-center size-12 bg-gradient-to-br from-[#79758333] to-[#67463533]">
             <ArrowLeft size={24} className="stroke-white"/>
           </div>
-        </Button>
+        </MotionButton>
         <h1 className="text-4xl font-medium inline-block">Feedback for <span
           className="font-bold">{props.selectedZone}</span></h1>
       </div>
@@ -139,15 +145,17 @@ const FeedbackForm = (props: Props) => {
                                     //     <h3 className="font-medium text-lg uppercase">{rating.name}</h3>
                                     //   </div>
                                     // </div>
-                                    <FieldLabel htmlFor={`rating-${rating.id}`} key={rating.id}
-                                                className="border-none rounded-3xl dark:has-data-[state=checked]:rounded-3xl dark:has-data-[state=checked]:bg-primary/0">
+                                    <MotionFieldLabel htmlFor={`rating-${rating.id}`} key={rating.id}
+                                                      whileTap={{scale: 0.97}}
+                                                      transition={{type: "spring", stiffness: 500, damping: 35}}
+                                                      className="border-none rounded-3xl dark:has-data-[state=checked]:rounded-3xl dark:has-data-[state=checked]:bg-primary/0">
                                       <Field
                                         data-invalid={isInvalid}
                                         className="group border-2 flex flex-1 border-white/10 rounded-3xl cursor-pointer bg-[#3632304C]
-                    dark:has-data-[state=checked]:bg-[#4237304C] has-data-[state=checked]:border-[#FF7119] backdrop-blur-lg overflow-hidden"
+                    dark:has-data-[state=checked]:bg-[#4237304C] has-data-[state=checked]:border-[#FF7119] backdrop-blur-lg overflow-hidden transition-colors duration-200"
                                         style={{padding: 0}}>
                                         <FieldContent className="w-full h-full flex-1 flex flex-col gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533]
-                      dark:group-has-data-[state=checked]:from-[#AA5A29] dark:group-has-data-[state=checked]:to-[#453023] px-8 py-12 m-0">
+                      dark:group-has-data-[state=checked]:from-[#AA5A29] dark:group-has-data-[state=checked]:to-[#453023] px-8 py-12 m-0 transition-colors duration-200">
                                           <img src={rating.src} alt="zone" width={50} height={50}
                                                className="h-[50px] w-[50px]"/>
                                           <FieldTitle
@@ -157,7 +165,7 @@ const FeedbackForm = (props: Props) => {
                                                         aria-invalid={isInvalid}
                                                         className="hidden"/>
                                       </Field>
-                                    </FieldLabel>
+                                    </MotionFieldLabel>
                                   ))
                                 }
                               </RadioGroup>
@@ -182,7 +190,7 @@ const FeedbackForm = (props: Props) => {
                             onChange={(e) => field.handleChange(e.target.value)}
                             aria-invalid={isInvalid}
                             className="rounded-2xl border-2 min-h-[150px] max-h-[150px] backend-blur-lg text-2xl
-                          border-white/10 bg-gradient-to-br from-[#79758333] to-[#67463533]">
+                          border-white/10 bg-gradient-to-br from-[#79758333] to-[#67463533] focus-visible:ring-0 focus-visible:ring-offset-0">
                   </Textarea>
                   {isInvalid && (
                     <FieldError errors={field.state.meta.errors}/>

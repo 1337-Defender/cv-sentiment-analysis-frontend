@@ -11,4 +11,7 @@ export default defineConfig({
     react(),
   ],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+  server: {
+    allowedHosts: true
+  }
 });
