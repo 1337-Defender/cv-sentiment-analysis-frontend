@@ -1,6 +1,6 @@
 import {Button} from "@/components/ui/button.tsx";
 import {motion} from "motion/react";
-import {ArrowLeft} from "lucide-react";
+import {ArrowLeft, LoaderCircle} from "lucide-react";
 import {
   Field,
   FieldContent, FieldError,
@@ -90,8 +90,9 @@ const FeedbackForm = (props: Props) => {
         toast.error("Failed to submit form. Please try again.");
       }
     },
-  })
+  });
 
+  // @ts-ignore
   return (
     <div className="flex flex-1 flex-col h-full w-full p-20 gap-20">
       <div className="flex flex-row gap-8 items-center">
@@ -199,13 +200,44 @@ const FeedbackForm = (props: Props) => {
               );
             }}
           />
-          <Button
-            type="submit"
-            disabled={form.state.isSubmitting}
-            onClick={() => console.log('Submitting feedback...')}
-            className="border-2 border-[#FF7119] text-2xl font-medium text-white mt-8
-          bg-gradient-to-br from-[#EC813E] to-[#C26830]
-          hover:from-[#ff9742] hover:to-[#e87c39]">Submit</Button>
+          <form.Subscribe
+            selector={(state) => [state.canSubmit, state.isSubmitting]}
+            children={([canSubmit, isSubmitting]) => (
+              <MotionButton
+                type="submit"
+                disabled={!canSubmit || isSubmitting}
+                whileTap={{scale: 0.97}}
+                transition={{type: "spring", stiffness: 500, damping: 35}}
+                onClick={() => console.log('Submitting feedback...')}
+                className="border-2 border-[#FF7119] text-2xl font-medium text-white mt-8
+      bg-gradient-to-br from-[#EC813E] to-[#C26830]
+      hover:from-[#ff9742] hover:to-[#e87c39]"
+              >
+                {isSubmitting ? (
+                  <span className="flex items-center gap-3">
+          <LoaderCircle className="size-5 animate-spin"/>
+          Submitting…
+        </span>
+                ) : (
+                  "Submit"
+                )}
+              </MotionButton>
+            )}
+          />
+          {/*<MotionButton*/}
+          {/*  type="submit"*/}
+          {/*  disabled={form.state.isSubmitting}*/}
+          {/*  whileTap={{scale: 0.97}}*/}
+          {/*  transition={{type: "spring", stiffness: 500, damping: 35}}*/}
+          {/*  onClick={() => console.log('Submitting feedback...')}*/}
+          {/*  className="border-2 border-[#FF7119] text-2xl font-medium text-white mt-8*/}
+          {/*bg-gradient-to-br from-[#EC813E] to-[#C26830]*/}
+          {/*hover:from-[#ff9742] hover:to-[#e87c39]">{form.state.isSubmitting ? (*/}
+          {/*  <span className="flex items-center gap-3">*/}
+          {/*    <LoaderCircle className="size-5 animate-spin"/>*/}
+          {/*    Submitting…*/}
+          {/*  </span>*/}
+          {/*) : "Submit"}</MotionButton>*/}
         </div>
       </form>
     </div>
