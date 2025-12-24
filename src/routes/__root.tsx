@@ -21,6 +21,7 @@ function RootComponent() {
       <div className="min-h-screen min-y-screen relative">
         <Outlet/>
         <img src="/manipal-logo-white.png" className="absolute bottom-1 right-0" alt="manipal logo"/>
+        <h1 className="absolute bottom-3 tracking-wider text-3xl left-3 font-[Georgia]">NEXORA</h1>
       </div>
       <Toaster richColors />
       <TanStackRouterDevtools position="bottom-right" />
