@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from "react";
-import { User, onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebaseConfig";
-import { doc, onSnapshot } from "firebase/firestore";
-import { db } from "./firebaseConfig";
+import {User, onAuthStateChanged} from "firebase/auth";
+import {auth} from "./firebaseConfig";
+import {doc, onSnapshot} from "firebase/firestore";
+import {db} from "./firebaseConfig";
 
 interface AuthContextType {
   user: User | null;
@@ -29,8 +29,8 @@ export const useAuthContext = () =>
   React.useContext<AuthContextType>(AuthContext);
 
 export const AuthContextProvider = ({
-  children,
-}: {
+                                      children,
+                                    }: {
   children: React.ReactNode;
 }) => {
   const [user, setUser] = React.useState<User | null>(null);
@@ -49,24 +49,57 @@ export const AuthContextProvider = ({
     return () => unsubscribeAuth();
   }, []);
 
+  // React.useEffect(() => {
+  //   let unsubscribeFirestore: (() => void) | undefined;
+  //
+  //   if (user?.uid) {
+  //     const userRef = doc(db, "users", user.uid);
+  //     unsubscribeFirestore = onSnapshot(userRef, (doc) => {
+  //       if (doc.exists()) {
+  //         setUserData(doc.data() as UserData);
+  //       } else {
+  //         // Initialize user document if it doesn't exist
+  //         setUserData({
+  //           displayName: user.displayName,
+  //           email: user.email,
+  //           photoURL: user.photoURL,
+  //         });
+  //       }
+  //       setLoading(false);
+  //     });
+  //   }
+  //
+  //   return () => {
+  //     if (unsubscribeFirestore) {
+  //       unsubscribeFirestore();
+  //     }
+  //   };
+  // }, [user?.uid]);
+
   React.useEffect(() => {
     let unsubscribeFirestore: (() => void) | undefined;
 
     if (user?.uid) {
       const userRef = doc(db, "users", user.uid);
-      unsubscribeFirestore = onSnapshot(userRef, (doc) => {
-        if (doc.exists()) {
-          setUserData(doc.data() as UserData);
-        } else {
-          // Initialize user document if it doesn't exist
-          setUserData({
-            displayName: user.displayName,
-            email: user.email,
-            photoURL: user.photoURL,
-          });
+      unsubscribeFirestore = onSnapshot(
+        userRef,
+        (doc) => {
+          if (doc.exists()) {
+            setUserData(doc.data() as UserData);
+          } else {
+            setUserData({
+              displayName: user.displayName,
+              email: user.email,
+              photoURL: user.photoURL,
+            });
+          }
+          setLoading(false);
+        },
+        (error) => {
+          console.error("Firestore snapshot error:", error);
+          setLoading(false);
         }
-        setLoading(false);
-      });
+      );
     }
 
     return () => {
@@ -77,7 +110,7 @@ export const AuthContextProvider = ({
   }, [user?.uid]);
 
   return (
-    <AuthContext.Provider value={{ user, userData, loading }}>
+    <AuthContext.Provider value={{user, userData, loading}}>
       {loading ? <div>Loading...</div> : children}
     </AuthContext.Provider>
   );
