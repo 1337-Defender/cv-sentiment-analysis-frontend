@@ -35,7 +35,7 @@ const ZoneSelector = (props: Props) => {
         </MotionButton>
         <h1 className="text-4xl font-medium inline-block">Select Zone</h1>
       </div>
-      <div className="flex flex-row justify-between items-center w-full">
+      <div className="grid grid-cols-4 gap-4 lg:gap-6 xl:gap-8 w-full">
         {
           zones.map(zone => (
             <motion.div key={zone.id}
@@ -44,8 +44,9 @@ const ZoneSelector = (props: Props) => {
                         whileTap={{scale: 0.9}}
                         transition={{type: "spring", stiffness: 450, damping: 30}}>
               <div
-                className="w-full h-full flex-1 flex flex-col gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533] px-8 py-20">
-                <img src={zone.src} alt="zone" width={290} height={290} className="h-[299px] w-[299px]"/>
+                className="w-full h-full flex-1 flex flex-col gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533]
+                px-4 lg:px-6 xl:px-8 py-6 lg:py-12 xl:py-20">
+                <img src={zone.src} alt="zone" width={290} height={290} className="w-full aspect-square object-contain"/>
                 <h2 className="font-medium text-2xl">{zone.name}</h2>
               </div>
             </motion.div>

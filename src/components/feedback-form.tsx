@@ -94,10 +94,10 @@ const FeedbackForm = (props: Props) => {
 
   // @ts-ignore
   return (
-    <div className="flex flex-1 flex-col h-full w-full p-20 gap-20">
-      <div className="flex flex-row gap-8 items-center">
+    <div className="flex flex-1 flex-col h-dvh w-full p-6 lg:p-8 xl:p-12 gap-4 lg:gap-6 xl:gap-10">
+      <div className="flex flex-row gap-4 lg:gap-6 items-center shrink-0">
         <MotionButton
-          className="size-12 bg-[#3632304C] rounded-full p-0 border-2 border-white/5
+          className="size-10 lg:size-12 bg-[#3632304C] rounded-full p-0 border-2 border-white/5
           focus:outline-none focus:ring-0 hover:backdrop-brightness-150 hover:bg-[#3632304C]"
           asChild
           onClick={props.onBack}
@@ -105,11 +105,11 @@ const FeedbackForm = (props: Props) => {
           transition={{type: "spring", stiffness: 700, damping: 50}}
         >
           <div
-            className="rounded-full flex items-center justify-center size-12 bg-gradient-to-br from-[#79758333] to-[#67463533]">
+            className="rounded-full flex items-center justify-center size-10 lg:size-12 bg-gradient-to-br from-[#79758333] to-[#67463533]">
             <ArrowLeft size={24} className="stroke-white"/>
           </div>
         </MotionButton>
-        <h1 className="text-4xl font-medium inline-block">Feedback for <span
+        <h1 className="text-xl lg:text-2xl xl:text-3xl font-medium inline-block">Feedback for <span
           className="font-bold">{props.selectedZone}</span></h1>
       </div>
       <form
@@ -118,8 +118,9 @@ const FeedbackForm = (props: Props) => {
           e.preventDefault()
           form.handleSubmit()
         }}
+        className="flex-1 flex flex-col justify-between min-h-0"
       >
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-3 lg:gap-4 xl:gap-6">
           <form.Field name="rating"
                       children={(field) => {
                         const isInvalid =
@@ -127,14 +128,14 @@ const FeedbackForm = (props: Props) => {
                         return (
                           <FieldGroup>
                             <FieldSet>
-                              <FieldLabel htmlFor="rating" className="text-2xl font-medium ml-2">
+                              <FieldLabel htmlFor="rating" className="text-lg lg:text-xl xl:text-2xl font-medium ml-2">
                                 1. How was your experience? <span className="text-red-500">*</span>
                               </FieldLabel>
                               <RadioGroup
                                 name={field.name}
                                 value={field.state.value}
                                 onValueChange={field.handleChange}
-                                className="flex flex-row justify-between items-center gap-8 w-full"
+                                className="flex flex-row justify-between items-center gap-2 lg:gap-4 xl:gap-6 w-full"
                               >
                                 {
                                   ratings.map((rating) => (
@@ -155,12 +156,11 @@ const FeedbackForm = (props: Props) => {
                                         className="group border-2 flex flex-1 border-white/10 rounded-3xl cursor-pointer bg-[#3632304C]
                     dark:has-data-[state=checked]:bg-[#4237304C] has-data-[state=checked]:border-[#FF7119] backdrop-blur-lg overflow-hidden transition-colors duration-200"
                                         style={{padding: 0}}>
-                                        <FieldContent className="w-full h-full flex-1 flex flex-col gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533]
-                      dark:group-has-data-[state=checked]:from-[#AA5A29] dark:group-has-data-[state=checked]:to-[#453023] px-8 py-12 m-0 transition-colors duration-200">
-                                          <img src={rating.src} alt="zone" width={50} height={50}
-                                               className="h-[50px] w-[50px]"/>
+                                        <FieldContent className="w-full h-full flex-1 flex flex-col gap-2 lg:gap-3 xl:gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533]
+                      dark:group-has-data-[state=checked]:from-[#AA5A29] dark:group-has-data-[state=checked]:to-[#453023] px-3 lg:px-5 xl:px-8 py-4 lg:py-6 xl:py-10 m-0 transition-colors duration-200">
+                                          <img src={rating.src} alt="zone" className="h-[32px] w-[32px] lg:h-[40px] lg:w-[40px] xl:h-[50px] xl:w-[50px]"/>
                                           <FieldTitle
-                                            className="font-medium text-lg uppercase">{rating.name}</FieldTitle>
+                                            className="font-medium text-sm lg:text-lg uppercase">{rating.name}</FieldTitle>
                                         </FieldContent>
                                         <RadioGroupItem value={rating.name} id={`rating-${rating.id}`}
                                                         aria-invalid={isInvalid}
@@ -190,7 +190,7 @@ const FeedbackForm = (props: Props) => {
                             onBlur={field.handleBlur}
                             onChange={(e) => field.handleChange(e.target.value)}
                             aria-invalid={isInvalid}
-                            className="rounded-2xl border-2 min-h-[150px] max-h-[150px] backend-blur-lg text-2xl
+                            className="rounded-2xl border-2 min-h-[100px] lg:min-h-[150px] max-h-[100px] lg:max-h-[150px] backend-blur-lg text-2xl
                           border-white/10 bg-gradient-to-br from-[#79758333] to-[#67463533] focus-visible:ring-0 focus-visible:ring-offset-0">
                   </Textarea>
                   {isInvalid && (
