@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">feedback-kiosk</string>
+    <string name="title_activity_main">feedback-kiosk</string>
+    <string name="package_name">com.manipaldubai.app</string>
+    <string name="custom_url_scheme">com.manipaldubai.app</string>
+</resources>
