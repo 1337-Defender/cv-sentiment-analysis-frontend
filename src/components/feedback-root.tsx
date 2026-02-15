@@ -23,7 +23,7 @@ const FeedbackRoot = () => {
   const glowVariants = {
     pulse: {
       scale: [1, 1.12, 1],
-      opacity: [0.65, 1, 0.65],
+      opacity: [0.3, 0.6, 0.3],
       transition: {
         duration: 8,
         repeat: Infinity,
@@ -33,12 +33,12 @@ const FeedbackRoot = () => {
     },
     topStatic: {
       scale: 0.7,
-      opacity: 0.6,
+      opacity: 0.3,
       transition: {duration: 1, ease: [0.45, 0, 0.55, 1]},
     },
     bottomStatic: {
       scale: 0.7,
-      opacity: 0.6,
+      opacity: 0.3,
       transition: {duration: 1, ease: [0.45, 0, 0.55, 1]},
     },
   };
@@ -50,18 +50,35 @@ const FeedbackRoot = () => {
     exit: {opacity: 0, transition: {duration: 0.25}},
   };
 
+  const optimizedGlowClass = `
+    absolute left-1/2 -translate-x-1/2 
+    w-screen h-[500px] rounded-full -z-10 pointer-events-none
+    bg-[radial-gradient(closest-side,rgba(255,113,25,0.6)_0%,rgba(47,21,4,0.3)_60%,transparent_100%)]
+    will-change-[transform,opacity]
+  `;
+
   return (
     <div className="relative flex flex-1 flex-col h-screen overflow-hidden">
       {/* Top orange glow */}
-      <motion.div className="absolute top-0 left-1/2 -translate-1/2 rounded-[50%]
-      bg-[radial-gradient(ellipse_at_center,_#FF7119CC_0%,_#2F1504CC_69%)] blur-[180px] w-screen h-[388px] -z-10 pointer-events-none"
-                  variants={glowVariants}
-                  animate={pulseGlows ? "pulse" : "topStatic"}></motion.div>
+      <motion.img
+        src="/glow.png" // <--- Your exported blur image
+        alt="glow"
+        className="absolute top-[-50%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
+        variants={glowVariants}
+        animate={pulseGlows ? "pulse" : "topStatic"}
+        // Forces the browser to treat this as a texture, not a calculation
+        style={{willChange: "transform, opacity"}}
+      />
       {/* Bottom orange glow */}
-      <motion.div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-[50%]
-      bg-[radial-gradient(ellipse_at_center,_#FF7119CC_0%,_#2F1504CC_69%)] blur-[180px] w-screen h-[388px] -z-10 pointer-events-none"
-                  variants={glowVariants}
-                  animate={pulseGlows ? "pulse" : "bottomStatic"}></motion.div>
+      <motion.img
+        src="/glow.png" // <--- Your exported blur image
+        alt="glow"
+        className="absolute bottom-[-50%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
+        variants={glowVariants}
+        animate={pulseGlows ? "pulse" : "bottomStatic"}
+        // Forces the browser to treat this as a texture, not a calculation
+        style={{willChange: "transform, opacity"}}
+      />
       <AnimatePresence mode="wait">
         {
           feedbackStep === 'cta' && (
