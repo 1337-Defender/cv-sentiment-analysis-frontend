@@ -10,8 +10,13 @@ export default defineConfig({
     TanStackRouterVite({ target: "react", autoCodeSplitting: true }),
     react(),
   ],
+  base: './',
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
   server: {
     allowedHosts: true
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
   }
 });

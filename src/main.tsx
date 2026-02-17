@@ -1,13 +1,16 @@
 import ReactDOM from "react-dom/client";
-import { RouterProvider, createRouter } from "@tanstack/react-router";
+import {RouterProvider, createRouter, createHashHistory} from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { AuthContextProvider, useAuthContext } from "./helpers/authContext";
 import { ThemeProvider } from "./components/theme-provider";
 import "./index.css";
 
+const hashHistory = createHashHistory()
+
 // Set up a Router instance
 const router = createRouter({
   routeTree,
+  history: hashHistory,
   defaultPreload: "intent",
   context: {
     user: undefined!, // This will be set after we wrap the app in an AuthProvider
