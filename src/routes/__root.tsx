@@ -20,12 +20,12 @@ function RootComponent() {
     <>
       <div className="min-h-screen min-y-screen relative">
         <Outlet/>
-        <img src="/manipal-logo-white.png" className="absolute bottom-1 right-0 h-18" alt="manipal logo"/>
-        <img src="/Nexora%20Logo.webp" className="absolute bottom-1 left-4 h-18" alt="manipal logo"/>
+        <img src="/manipal-logo-white.png" className="absolute bottom-4 right-0 h-18" alt="manipal logo"/>
+        <img src="/Nexora%20Logo.webp" className="absolute bottom-4 left-4 h-18" alt="manipal logo"/>
         {/*<h1 className="absolute bottom-3 tracking-wider text-3xl left-3 font-[Georgia]">NEXORA</h1>*/}
       </div>
       <Toaster richColors />
-      <TanStackRouterDevtools position="bottom-right" />
+      {/*<TanStackRouterDevtools position="bottom-right" />*/}
     </>
   );
 }
