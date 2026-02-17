@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 const Home = () => {
   const devNames = [
     "Chris Rowan D Souza",
-    "Mohammed Mahahir",
+    "Mohammed Maahir",
     "Rahini Sharma",
     "Sithy Ramzia",
     "Mukund Ashrith Varma"
