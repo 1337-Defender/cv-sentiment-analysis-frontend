@@ -14,6 +14,7 @@ const MotionButton = motion(Button);
 const FeedbackRoot = () => {
   const [feedbackStep, setFeedbackStep] = useState<FeedbackStep>('cta');
   const [selectedZone, setSelectedZone] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<string>('feedback');
   const pulseGlows = feedbackStep === "cta";
 
   const changeFeedbackStep = (step: FeedbackStep) => {
@@ -51,12 +52,12 @@ const FeedbackRoot = () => {
     exit: {opacity: 0, transition: {duration: 0.25}},
   };
 
-  const optimizedGlowClass = `
-    absolute left-1/2 -translate-x-1/2 
-    w-screen h-[500px] rounded-full -z-10 pointer-events-none
-    bg-[radial-gradient(closest-side,rgba(255,113,25,0.6)_0%,rgba(47,21,4,0.3)_60%,transparent_100%)]
-    will-change-[transform,opacity]
-  `;
+  // Controls fade in fade out animation for tab content
+  const tabContentVariants = {
+    initial: {opacity: 0, y: 10},
+    animate: {opacity: 1, y: 0, transition: {duration: 0.3}},
+    exit: {opacity: 0, y: -10, transition: {duration: 0.2}},
+  };
 
   return (
     <div className="relative flex flex-1 flex-col h-screen overflow-hidden">
@@ -90,42 +91,85 @@ const FeedbackRoot = () => {
                         animate="animate"
                         exit="exit"
             >
-              <Tabs defaultValue="feedback" className="w-full h-full">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full h-full">
                 <div className="relative w-full h-full">
                   <TabsList className="absolute top-8 left-1/2 -translate-x-1/2 z-10
-                bg-neutral-200/20 backdrop-blur-lg
+                bg-neutral-800/50 backdrop-blur-lg rounded-full px-2 py-6
                 ">
                     <TabsTrigger value="home"
-                                 className="text-neutral-300 data-[state=active]:bg-white/20">Home</TabsTrigger>
+                                 className="text-neutral-300 data-[state=active]:bg-white/20
+                                 rounded-full">Home</TabsTrigger>
                     <TabsTrigger value="feedback"
-                                 className="text-neutral-300 data-[state=active]:bg-white/20">Feedback</TabsTrigger>
+                                 className="text-neutral-300 data-[state=active]:bg-white/20
+                                 rounded-full">Feedback</TabsTrigger>
                     <TabsTrigger value="about"
-                                 className="text-neutral-300 data-[state=active]:bg-white/20">About</TabsTrigger>
+                                 className="text-neutral-300 data-[state=active]:bg-white/20
+                                 rounded-full">About</TabsTrigger>
                   </TabsList>
                   <div className="flex flex-col gap-8 h-full items-center justify-center pt-24">
                     <TabsContent value="home">
-                      <Home/>
+                      <AnimatePresence mode="wait">
+                        {activeTab === 'home' && (
+                          <motion.div
+                            key="home-content"
+                            variants={tabContentVariants}
+                            initial="initial"
+                            animate="animate"
+                            exit="exit"
+                          >
+                            <Home/>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </TabsContent>
                     <TabsContent value="feedback"
                                  className="flex flex-col gap-8 h-full items-center justify-center bg-none">
-                      <div className="flex flex-col items-center">
-                        <h1 className="text-[4rem] tracking-tight">TELL US HOW <span
-                          className="text-[#FF7119]">WE</span> DID.
-                        </h1>
-                        <p className="text-2xl text-[#BDBDBD]">It only takes a minute. <span className="text-[#FF7119]">Step closer to start.</span>
-                        </p>
-                      </div>
-                      <MotionButton
-                        whileTap={{scale: 0.75}}
-                        transition={{type: "spring", stiffness: 700, damping: 50}}
-                        className="bg-[#FF7119] hover:bg-[#ff811b] shadow-lg shadow-[#FF71197F] text-white text-2xl px-8"
-                        onClick={() => setFeedbackStep('zone-select')}
-                      >
-                        START NOW
-                      </MotionButton>
+                      <AnimatePresence mode="wait">
+                        {activeTab === 'feedback' && (
+                          <motion.div
+                            key="feedback-content"
+                            variants={tabContentVariants}
+                            initial="initial"
+                            animate="animate"
+                            exit="exit"
+                            className="flex flex-col gap-8 items-center"
+                          >
+                            <div className="flex flex-col items-center">
+                              <h1 className="text-[4rem] tracking-tight">TELL US HOW <span
+                                className="text-[#FF7119]">WE</span> DID.
+                              </h1>
+                              <p className="text-2xl text-[#BDBDBD]">It only takes a minute. <span className="text-[#FF7119]">Step closer to start.</span>
+                              </p>
+                            </div>
+                            <MotionButton
+                              whileTap={{scale: 0.75}}
+                              transition={{type: "spring", stiffness: 700, damping: 50}}
+                              animate={{
+                                boxShadow: ["0px 0px 10px #FF7119", "0px 0px 20px #FF7119", "0px 0px 10px #FF7119"],
+                                transition: {duration: 4, repeat: Infinity, repeatType: "mirror"}}}
+                              className="bg-[#FF7119] hover:bg-[#ff811b] shadow-lg shadow-[#FF71197F] text-white text-2xl px-8"
+                              onClick={() => setFeedbackStep('zone-select')}
+                            >
+                              START NOW
+                            </MotionButton>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </TabsContent>
                     <TabsContent value="about">
-                      <About/>
+                      <AnimatePresence mode="wait">
+                        {activeTab === 'about' && (
+                          <motion.div
+                            key="about-content"
+                            variants={tabContentVariants}
+                            initial="initial"
+                            animate="animate"
+                            exit="exit"
+                          >
+                            <About/>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </TabsContent>
                   </div>
                 </div>
