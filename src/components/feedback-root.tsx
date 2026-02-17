@@ -5,6 +5,7 @@ import FeedbackForm from "@/components/feedback-form.tsx";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs.tsx";
 import About from "@/components/about.tsx";
 import {motion, AnimatePresence} from "motion/react";
+import Home from "@/components/home.tsx";
 
 export type FeedbackStep = 'cta' | 'zone-select' | 'feedback';
 
@@ -103,7 +104,7 @@ const FeedbackRoot = () => {
                   </TabsList>
                   <div className="flex flex-col gap-8 h-full items-center justify-center pt-24">
                     <TabsContent value="home">
-                      <h1>Home</h1>
+                      <Home/>
                     </TabsContent>
                     <TabsContent value="feedback"
                                  className="flex flex-col gap-8 h-full items-center justify-center bg-none">
