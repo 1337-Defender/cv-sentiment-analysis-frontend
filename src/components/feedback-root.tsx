@@ -65,7 +65,7 @@ const FeedbackRoot = () => {
       <motion.img
         src="/glow.png" // <--- Your exported blur image
         alt="glow"
-        className="absolute top-[-50%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
+        className="absolute top-[-40%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
         variants={glowVariants}
         animate={pulseGlows ? "pulse" : "topStatic"}
         // Forces the browser to treat this as a texture, not a calculation
@@ -75,7 +75,7 @@ const FeedbackRoot = () => {
       <motion.img
         src="/glow.png" // <--- Your exported blur image
         alt="glow"
-        className="absolute bottom-[-50%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
+        className="absolute bottom-[-40%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
         variants={glowVariants}
         animate={pulseGlows ? "pulse" : "bottomStatic"}
         // Forces the browser to treat this as a texture, not a calculation
