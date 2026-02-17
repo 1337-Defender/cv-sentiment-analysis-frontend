@@ -142,12 +142,12 @@ const FeedbackRoot = () => {
                               </p>
                             </div>
                             <MotionButton
-                              whileTap={{scale: 0.75}}
+                              whileTap={{scale: 0.9}}
                               transition={{type: "spring", stiffness: 700, damping: 50}}
                               animate={{
                                 boxShadow: ["0px 0px 10px #FF7119", "0px 0px 20px #FF7119", "0px 0px 10px #FF7119"],
                                 transition: {duration: 4, repeat: Infinity, repeatType: "mirror"}}}
-                              className="bg-[#FF7119] hover:bg-[#ff811b] shadow-lg shadow-[#FF71197F] text-white text-2xl px-8"
+                              className="bg-[#FF7119] hover:bg-[#ff811b] shadow-lg shadow-[#FF71197F] text-white text-2xl px-12 py-4 rounded-full"
                               onClick={() => setFeedbackStep('zone-select')}
                             >
                               START NOW
