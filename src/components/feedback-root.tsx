@@ -6,6 +6,7 @@ import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/components/ui/tabs.tsx
 import About from "@/components/about.tsx";
 import {motion, AnimatePresence} from "motion/react";
 import Home from "@/components/home.tsx";
+import {FlipWords} from "@/components/ui/flipwords.tsx";
 
 export type FeedbackStep = 'cta' | 'zone-select' | 'feedback';
 
@@ -62,25 +63,31 @@ const FeedbackRoot = () => {
   return (
     <div className="relative flex flex-1 flex-col h-screen overflow-hidden">
       {/* Top orange glow */}
-      <motion.img
-        src="/glow.png" // <--- Your exported blur image
-        alt="glow"
-        className="absolute top-[-40%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
-        variants={glowVariants}
-        animate={pulseGlows ? "pulse" : "topStatic"}
-        // Forces the browser to treat this as a texture, not a calculation
-        style={{willChange: "transform, opacity"}}
-      />
-      {/* Bottom orange glow */}
-      <motion.img
-        src="/glow.png" // <--- Your exported blur image
-        alt="glow"
-        className="absolute bottom-[-40%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"
-        variants={glowVariants}
-        animate={pulseGlows ? "pulse" : "bottomStatic"}
-        // Forces the browser to treat this as a texture, not a calculation
-        style={{willChange: "transform, opacity"}}
-      />
+      {/*<motion.img*/}
+      {/*  src="/glow.png" // <--- Your exported blur image*/}
+      {/*  alt="glow"*/}
+      {/*  className="absolute top-[-40%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"*/}
+      {/*  variants={glowVariants}*/}
+      {/*  animate={pulseGlows ? "pulse" : "topStatic"}*/}
+      {/*  // Forces the browser to treat this as a texture, not a calculation*/}
+      {/*  style={{willChange: "transform, opacity"}}*/}
+      {/*/>*/}
+      {/*/!* Bottom orange glow *!/*/}
+      {/*<motion.img*/}
+      {/*  src="/glow.png" // <--- Your exported blur image*/}
+      {/*  alt="glow"*/}
+      {/*  className="absolute bottom-[-40%] left-1/2 -translate-x-1/2 w-screen max-w-none -z-10 pointer-events-none select-none"*/}
+      {/*  variants={glowVariants}*/}
+      {/*  animate={pulseGlows ? "pulse" : "bottomStatic"}*/}
+      {/*  // Forces the browser to treat this as a texture, not a calculation*/}
+      {/*  style={{willChange: "transform, opacity"}}*/}
+      {/*/>*/}
+      <div className="absolute top-0 left-0 w-full h-full bg-linear-to-t from-black/70 to-transparent z-0 pointer-events-none select-none">
+
+      </div>
+      <video className="absolute top-0 left-0 w-full h-full object-cover -z-1" autoPlay loop muted playsInline>
+        <source src='/animation.webm' type='video/webm'/>
+      </video>
       <AnimatePresence mode="wait">
         {
           feedbackStep === 'cta' && (
@@ -135,9 +142,10 @@ const FeedbackRoot = () => {
                             className="flex flex-col gap-8 items-center"
                           >
                             <div className="flex flex-col items-center">
-                              <h1 className="text-[4rem] tracking-tight">TELL US HOW <span
-                                className="text-[#FF7119]">WE</span> DID.
-                              </h1>
+                              {/*<h1 className="text-[4rem] tracking-tight font-tomorrow font-medium text-shadow-lg">TELL US HOW <span*/}
+                              {/*  className="text-teal-300">WE</span> DID.*/}
+                              {/*</h1>*/}
+                              <FlipWords words={["Tell us how we did", "Rate your experience"]} className="text-[4rem] tracking-tight capitalize font-tomorrow font-medium text-shadow-lg"/>
                               <p className="text-2xl text-[#BDBDBD]">It only takes a minute. <span className="text-[#FF7119]">Step closer to start.</span>
                               </p>
                             </div>
