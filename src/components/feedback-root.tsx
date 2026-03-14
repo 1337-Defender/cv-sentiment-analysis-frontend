@@ -82,10 +82,10 @@ const FeedbackRoot = () => {
       {/*  // Forces the browser to treat this as a texture, not a calculation*/}
       {/*  style={{willChange: "transform, opacity"}}*/}
       {/*/>*/}
-      <div className="absolute top-0 left-0 w-full h-full bg-linear-to-t from-black/70 to-transparent z-0 pointer-events-none select-none">
+      <div className="absolute top-0 left-0 w-full h-full bg-linear-to-t from-black/70 to-transparent -z-1 pointer-events-none select-none">
 
       </div>
-      <video className="absolute top-0 left-0 w-full h-full object-cover -z-1" autoPlay loop muted playsInline>
+      <video className="absolute top-0 left-0 w-full h-full object-cover -z-2" autoPlay loop muted playsInline>
         <source src='/animation.webm' type='video/webm'/>
       </video>
       <AnimatePresence mode="wait">
@@ -104,13 +104,13 @@ const FeedbackRoot = () => {
                 bg-neutral-800/50 backdrop-blur-lg rounded-full px-2 py-6
                 ">
                     <TabsTrigger value="home"
-                                 className="text-neutral-300 data-[state=active]:bg-white/20
+                                 className="text-neutral-300 font-tomorrow data-[state=active]:bg-teal-300/70
                                  rounded-full">Home</TabsTrigger>
                     <TabsTrigger value="feedback"
-                                 className="text-neutral-300 data-[state=active]:bg-white/20
+                                 className="text-neutral-300 font-tomorrow data-[state=active]:bg-teal-300/70
                                  rounded-full">Feedback</TabsTrigger>
                     <TabsTrigger value="about"
-                                 className="text-neutral-300 data-[state=active]:bg-white/20
+                                 className="text-neutral-300 font-tomorrow data-[state=active]:bg-teal-300/70
                                  rounded-full">About</TabsTrigger>
                   </TabsList>
                   <div className="flex flex-col gap-8 h-full items-center justify-center pt-24">
@@ -145,17 +145,17 @@ const FeedbackRoot = () => {
                               {/*<h1 className="text-[4rem] tracking-tight font-tomorrow font-medium text-shadow-lg">TELL US HOW <span*/}
                               {/*  className="text-teal-300">WE</span> DID.*/}
                               {/*</h1>*/}
-                              <FlipWords words={["Tell us how we did", "Rate your experience"]} className="text-[4rem] tracking-tight capitalize font-tomorrow font-medium text-shadow-lg"/>
-                              <p className="text-2xl text-[#BDBDBD]">It only takes a minute. <span className="text-[#FF7119]">Step closer to start.</span>
+                              <FlipWords words={["TELL US HOW WE DID", "RATE YOUR EXPERIENCE"]} className="text-[4rem] tracking-tight capitalize font-tomorrow font-medium text-shadow-lg"/>
+                              <p className="text-2xl font-oxanium text-[#BDBDBD]">It only takes a minute. <span className="text-teal-300">Step closer to start.</span>
                               </p>
                             </div>
                             <MotionButton
                               whileTap={{scale: 0.9}}
                               transition={{type: "spring", stiffness: 700, damping: 50}}
                               animate={{
-                                boxShadow: ["0px 0px 10px #FF7119", "0px 0px 20px #FF7119", "0px 0px 10px #FF7119"],
+                                boxShadow: ["0px 0px 10px #46ecd5", "0px 0px 20px #46ecd5", "0px 0px 10px #46ecd5"],
                                 transition: {duration: 4, repeat: Infinity, repeatType: "mirror"}}}
-                              className="bg-[#FF7119] hover:bg-[#ff811b] shadow-lg shadow-[#FF71197F] text-white text-2xl px-12 py-4 rounded-full"
+                              className="bg-teal-300 hover:bg-teal-200 shadow-lg shadow-teal-300/50 text-white font-tomorrow text-shadow-xs text-2xl px-12 py-4 rounded-full"
                               onClick={() => setFeedbackStep('zone-select')}
                             >
                               START NOW
