@@ -97,15 +97,15 @@ const FeedbackForm = (props: Props) => {
     <div className="flex flex-1 flex-col h-dvh w-full p-6 lg:p-8 xl:p-12 gap-4 lg:gap-6 xl:gap-10">
       <div className="flex flex-row gap-4 lg:gap-6 items-center shrink-0">
         <MotionButton
-          className="size-10 lg:size-12 bg-[#3632304C] rounded-full p-0 border-2 border-white/5
-          focus:outline-none focus:ring-0 hover:backdrop-brightness-150 hover:bg-[#3632304C]"
+          className="size-10 lg:size-12 bg-[#3563674C] rounded-full p-0 border-2 border-white/5
+          focus:outline-none focus:ring-0 hover:backdrop-brightness-150 hover:bg-[#3563674C] backdrop-blur-sm"
           asChild
           onClick={props.onBack}
           whileTap={{scale: 0.75}}
           transition={{type: "spring", stiffness: 700, damping: 50}}
         >
           <div
-            className="rounded-full flex items-center justify-center size-10 lg:size-12 bg-gradient-to-br from-[#79758333] to-[#67463533]">
+            className="rounded-full flex items-center justify-center size-10 lg:size-12 bg-gradient-to-br from-[#79758333] to-[#35636733]">
             <ArrowLeft size={24} className="stroke-white"/>
           </div>
         </MotionButton>
@@ -153,11 +153,11 @@ const FeedbackForm = (props: Props) => {
                                                       className="border-none rounded-3xl dark:has-data-[state=checked]:rounded-3xl dark:has-data-[state=checked]:bg-primary/0">
                                       <Field
                                         data-invalid={isInvalid}
-                                        className="group border-2 flex flex-1 border-white/10 rounded-3xl cursor-pointer bg-[#3632304C]
-                    dark:has-data-[state=checked]:bg-[#4237304C] has-data-[state=checked]:border-[#FF7119] backdrop-blur-lg overflow-hidden transition-colors duration-200"
+                                        className="group border-2 flex flex-1 border-white/10 rounded-3xl cursor-pointer bg-[#3563674C]
+                    dark:has-data-[state=checked]:bg-[#4237304C] has-data-[state=checked]:border-teal-300 backdrop-blur-lg overflow-hidden transition-colors duration-200"
                                         style={{padding: 0}}>
-                                        <FieldContent className="w-full h-full flex-1 flex flex-col gap-2 lg:gap-3 xl:gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#67463533]
-                      dark:group-has-data-[state=checked]:from-[#AA5A29] dark:group-has-data-[state=checked]:to-[#453023] px-3 lg:px-5 xl:px-8 py-4 lg:py-6 xl:py-10 m-0 transition-colors duration-200">
+                                        <FieldContent className="w-full h-full flex-1 flex flex-col gap-2 lg:gap-3 xl:gap-4 items-center bg-gradient-to-br from-[#79758333] to-[#35636733]
+                      dark:group-has-data-[state=checked]:from-[#29aaa6] dark:group-has-data-[state=checked]:to-[#234545] px-3 lg:px-5 xl:px-8 py-4 lg:py-6 xl:py-10 m-0 transition-colors duration-200">
                                           <img src={rating.src} alt="zone" className="h-[32px] w-[32px] lg:h-[40px] lg:w-[40px] xl:h-[50px] xl:w-[50px]"/>
                                           <FieldTitle
                                             className="font-medium text-sm lg:text-lg uppercase">{rating.name}</FieldTitle>
@@ -190,8 +190,8 @@ const FeedbackForm = (props: Props) => {
                             onBlur={field.handleBlur}
                             onChange={(e) => field.handleChange(e.target.value)}
                             aria-invalid={isInvalid}
-                            className="rounded-2xl border-2 min-h-[100px] lg:min-h-[150px] max-h-[100px] lg:max-h-[150px] backend-blur-lg text-2xl
-                          border-white/10 bg-gradient-to-br from-[#79758333] to-[#67463533] focus-visible:ring-0 focus-visible:ring-offset-0">
+                            className="rounded-2xl border-2 min-h-[100px] lg:min-h-[150px] max-h-[100px] lg:max-h-[150px] backdrop-blur-lg text-2xl
+                          border-white/10 bg-gradient-to-br from-[#79758333] to-[#35636733] focus-visible:ring-0 focus-visible:ring-offset-0">
                   </Textarea>
                   {isInvalid && (
                     <FieldError errors={field.state.meta.errors}/>
@@ -209,9 +209,7 @@ const FeedbackForm = (props: Props) => {
                 whileTap={{scale: 0.97}}
                 transition={{type: "spring", stiffness: 500, damping: 35}}
                 onClick={() => console.log('Submitting feedback...')}
-                className="border-2 border-[#FF7119] text-2xl font-medium text-white mt-8
-      bg-gradient-to-br from-[#EC813E] to-[#C26830]
-      hover:from-[#ff9742] hover:to-[#e87c39]"
+                className="border-2 border-teal-300 text-2xl font-medium text-white mt-8 bg-teal-400 hover:bg-teal-300"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-3">
