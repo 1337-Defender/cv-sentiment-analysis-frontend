@@ -29,6 +29,9 @@
 
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
+
+  --font-oxanium: "Oxanium", sans-serif;
+  --font-tomorrow: "Tomorrow", sans-serif;
 }
 
 /*
